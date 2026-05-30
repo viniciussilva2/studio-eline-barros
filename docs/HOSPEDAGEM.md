@@ -61,10 +61,12 @@ DELETE /agendamentos/passados
 Front-end:
 
 - Vercel.
+- O projeto possui `vercel.json` na raiz. Na Vercel, use o repositorio inteiro.
 
 Back-end:
 
 - Render, Railway ou Azure App Service.
+- O projeto possui `render.yaml` para criar o web service da API no Render.
 
 Banco:
 
@@ -85,4 +87,3 @@ JWT_EXPIRES_IN="1d"
 FRONTEND_URL="https://seu-front-publicado"
 PORT=3000
 ```
-
