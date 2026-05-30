@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id            Int      @id @default(autoincrement())
+  nome          String
+  email         String   @unique
+  senha_hash    String
+  perfil        String   @default("ADMIN")
+  criado_em     DateTime @default(now())
+  atualizado_em DateTime @updatedAt
+
+  @@map("usuarios")
+}
+
+model Servico {
+  id              Int           @id @default(autoincrement())
+  nome            String
+  descricao       String
+  duracao_minutos Int
+  preco           Decimal?      @db.Decimal(10, 2)
+  ativo           Boolean       @default(true)
+  criado_em       DateTime      @default(now())
+  atualizado_em   DateTime      @updatedAt
+  agendamentos    Agendamento[]
+
+  @@map("servicos")
+}
+
+model Agendamento {
+  id                   Int               @id @default(autoincrement())
+  servico_id           Int
+  nome_cliente         String
+  telefone_cliente     String
+  observacoes_cliente  String?
+  inicio_em            DateTime
+  fim_em               DateTime
+  status               String            @default("PENDENTE")
+  criado_em            DateTime          @default(now())
+  atualizado_em        DateTime          @updatedAt
+  servico              Servico           @relation(fields: [servico_id], references: [id])
+
+  @@index([inicio_em, fim_em])
+  @@map("agendamentos")
+}
+
+model HorarioFuncionamento {
+  id         Int     @id @default(autoincrement())
+  dia_semana Int
+  abre_as    String
+  fecha_as   String
+  aberto     Boolean @default(true)
+
+  @@map("horarios_funcionamento")
+}
+
+model PeriodoBloqueado {
+  id            Int      @id @default(autoincrement())
+  inicio_em     DateTime
+  fim_em        DateTime
+  motivo        String?
+  criado_em     DateTime @default(now())
+  atualizado_em DateTime @updatedAt
+
+  @@index([inicio_em, fim_em])
+  @@map("periodos_bloqueados")
+}
